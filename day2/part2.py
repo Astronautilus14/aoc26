@@ -1,7 +1,7 @@
 from collections import defaultdict
+from functools import reduce
 
-
-prog = list(open("example1.txt").readline())
+prog = list(open("inp.txt").readline())
 
 pattern = "roygbv"
 
@@ -12,15 +12,18 @@ c = 0
 
 for waypoint in prog:
     for i in range(1, len(pattern)+1):
-        next = (pos+i) % len(pattern)
-        if pattern[next] == waypoint:
-            print(i)
+        nextPos = (pos+i) % len(pattern)
+        if pattern[nextPos] == waypoint:
             c += i
-            pos = next
+            pos = nextPos
             break
 
 print(c)
 
-# One line
+# One line - real input
 
 print(6*len(open("inp.txt").readline())-5)
+
+# One line - every input
+
+print(6 * len(open("inp.txt").readline()) - 5 + sum(iter(lambda x=iter(1 if char not in open("inp.txt").readline() else 0 for char in "oygbvr"): next(x), 0)))
